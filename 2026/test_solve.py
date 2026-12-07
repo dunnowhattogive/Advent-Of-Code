@@ -8,6 +8,9 @@ class SolverTests(unittest.TestCase):
     def test_inventory(self):
         self.assertEqual(solve.day01("2 3 2 7 5 3 2 5 3 2"), 30)
 
+    def test_least_common_ids(self):
+        self.assertEqual(solve.day01_part2("2 2 2 2 3 3 3 5 5 7 11 13"), 1001)
+
     def test_waypoints(self):
         self.assertEqual(solve.day02("rryb\n"), 16)
 

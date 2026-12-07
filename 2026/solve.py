@@ -1,4 +1,4 @@
-"""Offline Part 1 solvers for Advent of Code 2026."""
+"""Offline solvers for Advent of Code 2026."""
 
 import argparse
 from collections import Counter, defaultdict, deque
@@ -14,6 +14,13 @@ def day01(text: str) -> int:
     if len(top) != 3:
         raise ValueError("expected at least three distinct IDs")
     return prod(identifier for identifier, _ in top)
+
+
+def day01_part2(text: str) -> int:
+    counts = Counter(map(int, text.split()))
+    if len(counts) < 3:
+        raise ValueError("expected at least three distinct IDs")
+    return prod(sorted(counts, key=counts.__getitem__)[:3])
 
 
 def day02(text: str) -> int:
@@ -176,14 +183,20 @@ def day07(text: str) -> str:
 
 PART_ONE = {1: day01, 2: day02, 3: day03, 4: day04, 5: day05, 6: day06, 7: day07}
 
+PART_TWO = {1: day01_part2}
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("day", type=int, choices=sorted(PART_ONE))
     parser.add_argument("input", nargs="?", type=Path, help="path to input; default: standard input")
+    parser.add_argument("--part", type=int, choices=(1, 2), default=1)
     args = parser.parse_args()
+    solvers = PART_ONE if args.part == 1 else PART_TWO
+    if args.day not in solvers:
+        parser.error(f"Day {args.day} Part {args.part} is not implemented")
     text = args.input.read_text(encoding="utf-8") if args.input else sys.stdin.read()
-    print(PART_ONE[args.day](text))
+    print(solvers[args.day](text))
 
 
 if __name__ == "__main__":
