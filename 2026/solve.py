@@ -8,6 +8,9 @@ from pathlib import Path
 import re
 import sys
 
+from part2_early import day02_part2, day03_part2, day04_part2, day05_part2
+from part2_late import day06_part2, day07_part2, day08_part1, day08_part2
+
 
 def day01(text: str) -> int:
     top = Counter(map(int, text.split())).most_common(3)
@@ -181,9 +184,18 @@ def day07(text: str) -> str:
     return f"{x},{y}"
 
 
-PART_ONE = {1: day01, 2: day02, 3: day03, 4: day04, 5: day05, 6: day06, 7: day07}
+PART_ONE = {1: day01, 2: day02, 3: day03, 4: day04, 5: day05, 6: day06, 7: day07, 8: day08_part1}
 
-PART_TWO = {1: day01_part2}
+PART_TWO = {
+    1: day01_part2,
+    2: day02_part2,
+    3: day03_part2,
+    4: day04_part2,
+    5: day05_part2,
+    6: day06_part2,
+    7: day07_part2,
+    8: day08_part2,
+}
 
 
 def main() -> None:
