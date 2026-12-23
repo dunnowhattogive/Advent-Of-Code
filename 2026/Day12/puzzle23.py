@@ -1,8 +1,14 @@
-"""Hierarchical shortest paths without expanding the full workshop."""
+#!/usr/bin/env python3
+"""Advent of Code 2026, Day 12, Part 1."""
+
 from collections import defaultdict, deque
+
 from heapq import heappop, heappush
-from pathlib import Path
+
 import re
+
+from pathlib import Path
+
 import sys
 
 def parse(text):
@@ -106,6 +112,6 @@ def part1(text, expansions=8):
     ports,edges=old['T']
     return min(d for a,b,d in edges if {ports[a][0],ports[b][0]}=={1,3})
 
-if __name__=='__main__':
-    text=Path(sys.argv[1]).read_text() if len(sys.argv)>1 else sys.stdin.read()
-    print(part1(text))
+if __name__ == "__main__":
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name("input.txt")
+    print(part1(path.read_text(encoding="utf-8")))

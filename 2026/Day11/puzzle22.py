@@ -1,8 +1,16 @@
-"""Count integer preimages of a conditional affine program."""
+#!/usr/bin/env python3
+"""Advent of Code 2026, Day 11, Part 2."""
+
 import re
+
 from functools import lru_cache
 
+from pathlib import Path
+
+import sys
+
 LINE=re.compile(r'acc = (?:acc \+ (-?\d+)|(-?\d+) - acc)(?: if acc ([<>]) (-?\d+))?')
+
 def parse(text):
     out=[]
     for line in text.splitlines():
@@ -10,12 +18,6 @@ def parse(text):
             a,b,op,y=LINE.fullmatch(line.strip()).groups()
             out.append((1 if a is not None else -1,int(a if a is not None else b),op,int(y) if y is not None else None))
     return out
-
-def part1(text,start=2026):
-    for sign,x,op,y in parse(text):
-        if op is None or op=='<' and start<y or op=='>' and start>y:
-            start=sign*start+x
-    return start
 
 def part2(text,target=2026):
     program=parse(text)
@@ -57,9 +59,6 @@ def part2(text,target=2026):
         return unchanged+count(i+1,x-b,x-a)
     return count(0,*bounds[0])
 
-if __name__=='__main__':
-    import sys
-    from pathlib import Path
-    t=Path(sys.argv[1]).read_text() if len(sys.argv)>1 else sys.stdin.read()
-    print(part1(t))
-    print(part2(t))
+if __name__ == "__main__":
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name("input.txt")
+    print(part2(path.read_text(encoding="utf-8")))

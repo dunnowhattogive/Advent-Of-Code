@@ -1,15 +1,14 @@
 # Advent of Code 2026
 
-Original Python 3.10+ solvers, with no external dependencies. See the [official calendar](https://adventofcode.com/2026) for the puzzles and inputs.
- 
-Coverage: both parts for Days 1–11 and Part 1 for Day 12. Day 12 Part 2 is the final star unlocked by the preceding stars. Tests use synthetic cases.
-
-Run a solver against an input obtained from your own account:
+Each `DayN` contains standalone Python puzzle scripts, numbered sequentially as in 2025.
+For example:
 
 ```sh
-python3 solve.py 1 inputs/day01.txt
-python3 solve.py 8 inputs/day08.txt --part 2
-python3 -m unittest -v
+python3 Day1/puzzle1.py
+python3 Day10/puzzle20.py /path/to/input.txt
 ```
 
-These programs read local files or standard input. They don't sign in, fetch data or submit answers. Puzzle text, personal input files and account information are not included. Keep local inputs in the ignored `inputs/` directory.
+By default, each script reads `input.txt` in its own day directory. Obtain your
+personal input from [Advent of Code](https://adventofcode.com/2026); the inputs
+are excluded from version control. Day 12 has one computational puzzle
+(`puzzle23.py`); the final star is unlocked on the site.
