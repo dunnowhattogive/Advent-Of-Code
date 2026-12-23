@@ -184,7 +184,12 @@ def day07(text: str) -> str:
     return f"{x},{y}"
 
 
-PART_ONE = {1: day01, 2: day02, 3: day03, 4: day04, 5: day05, 6: day06, 7: day07, 8: day08_part1}
+from day09 import part1 as day09_part1, part2 as day09_part2
+from day10 import day10_part1, day10_part2
+from day11 import part1 as day11_part1, part2 as day11_part2
+from day12 import part1 as day12_part1
+
+PART_ONE = {1: day01, 2: day02, 3: day03, 4: day04, 5: day05, 6: day06, 7: day07, 8: day08_part1, 9: day09_part1, 10: day10_part1, 11: day11_part1, 12: day12_part1}
 
 PART_TWO = {
     1: day01_part2,
@@ -195,6 +200,9 @@ PART_TWO = {
     6: day06_part2,
     7: day07_part2,
     8: day08_part2,
+    9: day09_part2,
+    10: day10_part2,
+    11: day11_part2,
 }
 
 
