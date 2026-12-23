@@ -2,7 +2,7 @@
 
 Original Python 3.10+ solvers, with no external dependencies. See the [official calendar](https://adventofcode.com/2026) for the puzzles and inputs.
  
-Coverage: both parts for Days 1–8. Tests use synthetic cases.
+Coverage: both parts for Days 1–11 and Part 1 for Day 12. Day 12 Part 2 is the final star unlocked by the preceding stars. Tests use synthetic cases.
 
 Run a solver against an input obtained from your own account:
 
